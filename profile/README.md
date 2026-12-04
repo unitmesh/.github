@@ -119,7 +119,7 @@ UnitMesh is **strictly open-source reference & utility ledger software** provide
 
 - **Not a Coin or Crypto Asset:** UnitMesh does **not** use a blockchain, distributed consensus, mining, staking, token sale, ICO/IEO, or cryptocurrency of any kind. All units (`HTS`, `UMC`, `UMX`, `UMP`, `UMT`, and custom units) are ordinary closed-loop database accounting entries stored in MySQL.
 - **Zero Monetary Value & Non-Redeemable:** UnitMesh does **not** issue, custody, or settle real-world fiat money or crypto assets. Balances have **zero real-world monetary value**, cannot be bought, sold, traded, exchanged, or redeemed for real money or cryptocurrency, and represent no claim against any real-world asset.
-- **No Legal / Financial Liability:** Maintainers provide source code only and do not operate a public banking, money-transmission, or payment-settlement service. Anyone self-hosting this software is solely responsible for ensuring compliance with applicable laws in their jurisdiction.
+- **No Legal / Financial Liability:** Maintainers provide source code only and do not operate a public banking, money-transmission, or payment-settlement service. Anyone self-hosting this software is solely responsible for ensuring compliance with applicable laws in their jurisdiction. See full bilingual notice in [**DISCLAIMER.md**](../DISCLAIMER.md) (English & Tiếng Việt) and [**LICENSE**](../LICENSE).
 
 ---
 
