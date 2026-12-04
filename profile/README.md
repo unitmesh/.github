@@ -30,31 +30,37 @@ UnitMesh separates Identity, Payment, Platform, and Web into independently build
 
 ```mermaid
 flowchart LR
-    CLIENT[Browser / SDK / API Client] --> PROXY[Nginx Reverse Proxy]
-    PROXY --> WEB[unitmesh-web :3000]
-    PROXY --> ID[unitmesh-identity-service :8081]
-    PROXY --> PAY[unitmesh-payment-service :8082]
-    PROXY --> PLAT[unitmesh-platform-service :8083]
-    PAY -. User JWT via JWKS .-> ID
-    PLAT -. User JWT via JWKS .-> ID
-    PAY -. Project JWT via JWKS .-> PLAT
-    ID --> IDDB[(unitmesh_identity · 14 tables)]
-    PAY --> PAYDB[(unitmesh_payment · 14 tables)]
-    PLAT --> PLATDB[(unitmesh_platform · 9 tables)]
-    PAY -->|Transactional Outbox| PLAT
+    CLIENT[Browser / SDK / API Client] --> EXTN[External Nginx / TLS - Optional]
+    EXTN -->|Docker Network: http://unitmesh-edge:80| EDGE[unitmesh-edge :80<br/>Single Edge Gateway]
+
+    subgraph NET["Private Docker Network (unitmesh-net · Zero Exposed Backend Ports)"]
+        EDGE --> WEB[unitmesh-web<br/>internal :3000]
+        EDGE --> ID[unitmesh-identity-service<br/>internal :8081]
+        EDGE --> PAY[unitmesh-payment-service<br/>internal :8082]
+        EDGE --> PLAT[unitmesh-platform-service<br/>internal :8083]
+        EDGE --> MAIL[mailpit<br/>/mailpit/]
+        PAY -. User JWT via JWKS .-> ID
+        PLAT -. User JWT via JWKS .-> ID
+        PAY -. Project JWT via JWKS .-> PLAT
+        ID --> IDDB[(unitmesh_identity · 14 tables)]
+        PAY --> PAYDB[(unitmesh_payment · 14 tables)]
+        PLAT --> PLATDB[(unitmesh_platform · 9 tables)]
+        PAY -->|Transactional Outbox| PLAT
+    end
+
     PLAT -->|HMAC-SHA256 Webhooks| WH[External Endpoints]
 ```
 
-| Repository | Portal Docs | Default Port | Database | Stack |
-| :--- | :--- | :---: | :--- | :--- |
-| [`unitmesh-identity-service`](https://github.com/unitmesh/unitmesh-identity-service) | [`/identity/`](https://unitmesh.github.io/identity/) | `8081` | `unitmesh_identity` (14 tables) | Java 21, Spring Boot 3, OAuth2 SAS, MySQL 8, Redis |
-| [`unitmesh-payment-service`](https://github.com/unitmesh/unitmesh-payment-service) | [`/payment/`](https://unitmesh.github.io/payment/) | `8082` | `unitmesh_payment` (14 tables) | Java 21, Spring Boot 3, HTS Ledger, MySQL 8, Redis |
-| [`unitmesh-platform-service`](https://github.com/unitmesh/unitmesh-platform-service) | [`/platform/`](https://unitmesh.github.io/platform/) | `8083` | `unitmesh_platform` (9 tables) | Java 21, Spring Boot 3, Project JWKS, Webhooks, MySQL 8 |
-| [`unitmesh-web`](https://github.com/unitmesh/unitmesh-web) | [`/web/`](https://unitmesh.github.io/web/) | `3000` | Stateless (Zero DB) | Next.js, TypeScript, Tailwind CSS (20 routes/views) |
-| [`unitmesh-compose`](https://github.com/unitmesh/unitmesh-compose) | [`/compose/`](https://unitmesh.github.io/compose/) | `80` | Multi-schema MySQL 8 | Docker Compose, Sandbox, Nginx, Redis, Mailpit |
-| [`unitmesh-sdk-ts`](https://github.com/unitmesh/unitmesh-sdk-ts) | [`/sdks/`](https://unitmesh.github.io/sdks/) | — | — | TypeScript, `openapi-typescript`, Fetch, HMAC Verifier |
-| [`unitmesh-sdk-java`](https://github.com/unitmesh/unitmesh-sdk-java) | [`/sdks/`](https://unitmesh.github.io/sdks/) | — | — | Java 21, `openapi-generator`, `BigDecimal`, `WebhookVerifier` |
-| [`unitmesh.github.io`](https://github.com/unitmesh/unitmesh.github.io) | [`/`](https://unitmesh.github.io/) & [`/api/`](https://unitmesh.github.io/api/) | — | — | Unified Portal, Live HTS Ledger Simulator & Swagger Hub (87 paths) |
+| Repository | Portal Docs | OCI Image (`ghcr.io/unitmesh/*`) | Network Role | Stack |
+| :--- | :--- | :--- | :--- | :--- |
+| [`unitmesh-compose`](https://github.com/unitmesh/unitmesh-compose) | [`/compose/`](https://unitmesh.github.io/compose/) | `unitmesh-edge:1.0.0` | **Single Edge Gateway (`:80`)** | Docker Compose, Edge Nginx, Setup Wizard (Blank/Sample), Sandbox |
+| [`unitmesh-identity-service`](https://github.com/unitmesh/unitmesh-identity-service) | [`/identity/`](https://unitmesh.github.io/identity/) | `unitmesh-identity-service:1.0.0` | Internal `unitmesh-net` (`unitmesh_identity`, 14 tables) | Java 21, Spring Boot 3, OAuth2 PKCE, JWKS, OpenAPI Codegen |
+| [`unitmesh-payment-service`](https://github.com/unitmesh/unitmesh-payment-service) | [`/payment/`](https://unitmesh.github.io/payment/) | `unitmesh-payment-service:1.0.0` | Internal `unitmesh-net` (`unitmesh_payment`, 14 tables) | Java 21, Spring Boot 3, HTS Ledger Engine, OpenAPI Codegen |
+| [`unitmesh-platform-service`](https://github.com/unitmesh/unitmesh-platform-service) | [`/platform/`](https://unitmesh.github.io/platform/) | `unitmesh-platform-service:1.0.0` | Internal `unitmesh-net` (`unitmesh_platform`, 9 tables) | Java 21, Spring Boot 3, API Keys/JWKS, Webhooks, OpenAPI Codegen |
+| [`unitmesh-web`](https://github.com/unitmesh/unitmesh-web) | [`/web/`](https://unitmesh.github.io/web/) | `unitmesh-web:1.0.0` | Internal `unitmesh-net` (Stateless, Zero DB) | Next.js 15, TypeScript, Tailwind CSS (20 routes, `openapi-typescript`) |
+| [`unitmesh-sdk-ts`](https://github.com/unitmesh/unitmesh-sdk-ts) | [`/sdks/`](https://unitmesh.github.io/sdks/) | — | Client SDK | TypeScript, `openapi-typescript`, Fetch, HMAC Verifier |
+| [`unitmesh-sdk-java`](https://github.com/unitmesh/unitmesh-sdk-java) | [`/sdks/`](https://unitmesh.github.io/sdks/) | — | Client SDK | Java 21, `openapi-generator`, `BigDecimal`, `WebhookVerifier` |
+| [`unitmesh.github.io`](https://github.com/unitmesh/unitmesh.github.io) | [`/`](https://unitmesh.github.io/) & [`/api/`](https://unitmesh.github.io/api/) | — | Docs & API Hub | Unified Portal, Live HTS Ledger Simulator & Swagger Hub (87 paths) |
 
 ---
 
@@ -70,22 +76,24 @@ flowchart LR
 
 ---
 
-## Quickstart with Docker Compose
+## Quickstart with Docker Compose & Edge Gateway
 
-Launch the complete UnitMesh stack locally in under two minutes:
+All services communicate privately inside `unitmesh-net` behind **one single Edge Gateway (`unitmesh-edge:80`)**. Choose **Blank** (Admin + `HTS` only) or **Sample** (5 demo personas, 5+2 virtual currencies, balanced double-entry transactions, 2 developer projects & webhooks) on first setup:
 
 ```bash
 git clone https://github.com/unitmesh/unitmesh-compose.git
 cd unitmesh-compose
-cp .env.example .env
-docker compose up -d
+chmod +x scripts/setup.sh
+./scripts/setup.sh                  # Interactive: [1] Blank or [2] Sample
+# Or deploy behind your existing Nginx over Docker network (ZERO host ports):
+./scripts/setup.sh --mode sample --network
 ```
 
-- **Web Dashboard & Nginx Gateway:** `http://localhost` (Web direct: `http://localhost:3000`)
-- **Sandbox Mode (faucet limits & demo seed):** `docker compose -f docker-compose.yml -f docker-compose.sandbox.yml up -d`
-- **Identity JWKS:** `http://localhost/.well-known/jwks.json`
-- **Platform Project JWKS:** `http://localhost/platform/.well-known/jwks.json`
-- **Mailpit Dev Inbox:** `http://localhost:8025`
+- **Single Edge Gateway (Web + All APIs):** `http://localhost:8080` (or `http://unitmesh-edge:80` on shared Docker network)
+- **External Nginx Config:** Only ONE upstream line needed — `proxy_pass http://unitmesh-edge:80;`
+- **Identity & Platform JWKS:** `/.well-known/jwks.json` & `/platform/.well-known/jwks.json`
+- **Mailpit Dev Inbox:** `http://localhost:8080/mailpit/`
+- **Sandbox Mode:** `docker compose -f docker-compose.yml -f docker-compose.sandbox.yml up -d`
 
 > **Deployment Philosophy:** UnitMesh publishes source code, independently versioned OCI images (`ghcr.io/unitmesh/<service>:1.0.0`), and Docker Compose. Operators deploying to Kubernetes or ArgoCD build their own orchestrator manifests from each service's documented runtime contract (`SPRING_LIQUIBASE_ENABLED=false` supported for pre-deployment migrations).
 
