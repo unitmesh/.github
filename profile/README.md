@@ -69,10 +69,10 @@ flowchart LR
 | Code | Virtual Unit Name | Decimal Places | Reference Rate vs `HTS` |
 | :---: | :--- | :---: | :--- |
 | **`HTS`** | **UnitMesh HTS — Base Unit** | `2` | `1.00 HTS` (Base) |
-| **`UMC`** | UnitMesh Coin | `6` | `1 UMC = 10.00 HTS` |
+| **`UMC`** | UnitMesh Core Unit | `6` | `1 UMC = 10.00 HTS` |
 | **`UMX`** | UnitMesh Credit | `2` | `1 UMX = 1.00 HTS` |
 | **`UMP`** | UnitMesh Point | `0` | `1 UMP = 0.01 HTS` |
-| **`UMT`** | UnitMesh Token | `4` | `1 UMT = 2.50 HTS` |
+| **`UMT`** | UnitMesh Utility Unit | `4` | `1 UMT = 2.50 HTS` |
 
 ---
 
@@ -111,9 +111,15 @@ chmod +x scripts/setup.sh
 
 ---
 
-## Important Virtual Units Disclaimer
+## Important Legal & Non-Cryptocurrency Disclaimer
 
-UnitMesh does **not** issue, custody, or settle real-world fiat currencies. All balances, accounts, system virtual units (**`HTS`**, `UMC`, `UMX`, `UMP`, `UMT`), custom user-defined currencies, minting operations, conversions, and transfers represent **non-redeemable virtual units only**. They have **no real-world monetary value**, cannot be redeemed for real money, and do not represent claims against real assets. Exchange rates are internal accounting references only.
+> **NOT A CRYPTOCURRENCY, COIN, BLOCKCHAIN, OR FINANCIAL INSTITUTION.**
+
+UnitMesh is **strictly open-source reference & utility ledger software** provided **"AS IS"** under the MIT License for software engineering, education, gaming economies, SaaS usage credits, loyalty points, simulation, and developer sandboxes.
+
+- **Not a Coin or Crypto Asset:** UnitMesh does **not** use a blockchain, distributed consensus, mining, staking, token sale, ICO/IEO, or cryptocurrency of any kind. All units (`HTS`, `UMC`, `UMX`, `UMP`, `UMT`, and custom units) are ordinary closed-loop database accounting entries stored in MySQL.
+- **Zero Monetary Value & Non-Redeemable:** UnitMesh does **not** issue, custody, or settle real-world fiat money or crypto assets. Balances have **zero real-world monetary value**, cannot be bought, sold, traded, exchanged, or redeemed for real money or cryptocurrency, and represent no claim against any real-world asset.
+- **No Legal / Financial Liability:** Maintainers provide source code only and do not operate a public banking, money-transmission, or payment-settlement service. Anyone self-hosting this software is solely responsible for ensuring compliance with applicable laws in their jurisdiction.
 
 ---
 
