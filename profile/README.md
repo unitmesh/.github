@@ -6,7 +6,7 @@
 
 [![Interactive Portal](https://img.shields.io/badge/Portal-unitmesh.github.io-0284c7?style=for-the-badge)](https://unitmesh.github.io)
 [![Unified API Hub](https://img.shields.io/badge/OpenAPI_3.0.1-87_Paths-6366f1?style=for-the-badge)](https://unitmesh.github.io/api/)
-[![Base Unit: HTS](https://img.shields.io/badge/Virtual_Unit-HTS_(H%E1%BB%97_Tr%E1%BB%A3_S%E1%BB%91)-10b981?style=for-the-badge)](https://unitmesh.github.io/payment/)
+[![Base Unit: HTS](https://img.shields.io/badge/Virtual_Unit-UnitMesh_HTS-10b981?style=for-the-badge)](https://unitmesh.github.io/payment/)
 [![Java 21](https://img.shields.io/badge/Java-21_LTS-0ea5e9?style=for-the-badge)](https://unitmesh.github.io/identity/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-334155?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
@@ -20,7 +20,7 @@
 
 **UnitMesh** is an open-source, centralized virtual banking infrastructure designed for individuals, developers, websites, games, SaaS economies, communities, and AI agents.
 
-UnitMesh operates exclusively on **non-redeemable virtual units** anchored by **`HTS`** (*UnitMesh HTS — Hỗ Trợ Số*), alongside seeded virtual system units (`UMC`, `UMX`, `UMP`, `UMT`) and user-defined custom currencies. Every user receives a global UnitMesh identity and can create multi-currency personal or application-scoped virtual accounts, mint virtual units under configurable policies, transfer balances atomically, convert via 4-leg `FX_POSITION` postings, and integrate external applications through OAuth2 PKCE, scoped API keys, official OpenAPI-generated SDKs, and HMAC-SHA256 webhooks.
+UnitMesh operates exclusively on **non-redeemable virtual units** anchored by **`HTS`** (*UnitMesh HTS*), alongside seeded virtual system units (`UMC`, `UMX`, `UMP`, `UMT`) and user-defined custom currencies. Every user receives a global UnitMesh identity and can create multi-currency personal or application-scoped virtual accounts, mint virtual units under configurable policies, transfer balances atomically, convert via 4-leg `FX_POSITION` postings, and integrate external applications through OAuth2 PKCE, scoped API keys, official OpenAPI-generated SDKs, and HMAC-SHA256 webhooks.
 
 ---
 
@@ -68,7 +68,7 @@ flowchart LR
 
 | Code | Virtual Unit Name | Decimal Places | Reference Rate vs `HTS` |
 | :---: | :--- | :---: | :--- |
-| **`HTS`** | **UnitMesh HTS (*Hỗ Trợ Số*) — Base Unit** | `2` | `1.00 HTS` (Base) |
+| **`HTS`** | **UnitMesh HTS — Base Unit** | `2` | `1.00 HTS` (Base) |
 | **`UMC`** | UnitMesh Coin | `6` | `1 UMC = 10.00 HTS` |
 | **`UMX`** | UnitMesh Credit | `2` | `1 UMX = 1.00 HTS` |
 | **`UMP`** | UnitMesh Point | `0` | `1 UMP = 0.01 HTS` |
@@ -113,7 +113,7 @@ chmod +x scripts/setup.sh
 
 ## Important Virtual Units Disclaimer
 
-UnitMesh does **not** issue, custody, or settle real-world fiat currencies. All balances, accounts, system virtual units (**`HTS`** — *Hỗ Trợ Số*, `UMC`, `UMX`, `UMP`, `UMT`), custom user-defined currencies, minting operations, conversions, and transfers represent **non-redeemable virtual units only**. They have **no real-world monetary value**, cannot be redeemed for real money, and do not represent claims against real assets. Exchange rates are internal accounting references only.
+UnitMesh does **not** issue, custody, or settle real-world fiat currencies. All balances, accounts, system virtual units (**`HTS`**, `UMC`, `UMX`, `UMP`, `UMT`), custom user-defined currencies, minting operations, conversions, and transfers represent **non-redeemable virtual units only**. They have **no real-world monetary value**, cannot be redeemed for real money, and do not represent claims against real assets. Exchange rates are internal accounting references only.
 
 ---
 
